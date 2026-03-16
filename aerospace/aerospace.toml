@@ -37,18 +37,17 @@ on-focus-changed = ['move-mouse window-lazy-center']
 
 [gaps]
 
-inner.horizontal = 4
-inner.vertical =   4
-outer.left =       4
-outer.bottom =     4
-outer.top =        4
-outer.right =      4
-# inner.horizontal = 16
-# inner.vertical =   16
-# outer.left =       16
-# outer.bottom =     16
-# outer.top =        16
-# outer.right =      16
+inner.horizontal = 8
+inner.vertical = 8
+outer.left = 8
+outer.bottom = 8
+# outer.bottom = 64
+# outer.bottom = [
+#     { monitor."built-in" = 64 },
+#     8
+# ]
+outer.top = 8
+outer.right = 8
 
 
 
@@ -196,4 +195,14 @@ run = "move-node-to-workspace M"
 
 [[on-window-detected]]
 if.app-id = "com.DanPristupov.Fork"
+run = "layout floating"
+
+[[on-window-detected]]
+if.app-name-regex-substring = "JetBrains Rider"
+if.window-title-regex-substring = "welcome to jetbrains.*"
+run = "layout floating"
+
+[[on-window-detected]]
+if.app-name-regex-substring = "Windows App"
+if.window-title-regex-substring = "Devices"
 run = "layout floating"

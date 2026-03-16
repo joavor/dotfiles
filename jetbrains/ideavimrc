@@ -37,7 +37,7 @@ let g:WhichKey_PrefixColor = 'gray'
 let mapleader = ' '
 " nnoremap <space> <nop>
 
-
+nmap dss ciw <esc>
 
 " Modes
 map <leader>mp <Action>(TogglePresentationMode)
@@ -62,6 +62,8 @@ nmap gG <Action>(Generate)
 
 nmap gN <Action>(Back)
 nmap gn <Action>(Forward)
+
+
 
 " Navigation: Files
 map <leader><leader> <Action>(Switcher)
