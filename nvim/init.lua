@@ -7,6 +7,9 @@ vim.g.maplocalleader = " "
 -- Set to true if you have a Nerd Font installed and selected in the terminal
 vim.g.have_nerd_font = true
 
+-- Clear highlights on search when pressing <Esc> in normal mode
+vim.keymap.set("n", "<Esc>", "<cmd>nohlsearch<CR>")
+
 -- [[ Setting options ]]
 -- See `:help vim.opt`
 -- NOTE: You can change these options as you wish!
@@ -84,51 +87,9 @@ vim.opt.wrapmargin = 0
 -- Set file formats
 vim.opt.ffs = "unix,dos"
 
-vim.g.augment_workspace_folders = {
-  vim.fn.expand("~/Development/personal/repos/dotfiles/"),
-  vim.fn.expand("~/Development/apto/repos/icore-worker/"),
-}
-
-vim.g.augment_chat_history_dir = vim.fn.expand("~/.local/share/nvim/augment/chat_history")
-
--- Enable chat history
-vim.g.augment_save_chat_history = true
--- Set chat history format (optional)
-vim.g.augment_chat_history_format = "markdown"
-
 vim.api.nvim_create_autocmd("FileType", {
   callback = function()
     pcall(vim.treesitter.start)
-  end,
-})
-
-vim.api.nvim_create_autocmd("RecordingEnter", {
-  callback = function(ctx)
-    local msg = "Started macro recording ["
-      .. vim.fn.reg_recording()
-      .. "]\n\n"
-      .. "Buffer ["
-      .. ctx.buf
-      .. "]\n"
-      .. "File ["
-      .. ctx.file
-      .. "]"
-    vim.notify(msg)
-  end,
-})
-
-vim.api.nvim_create_autocmd("RecordingLeave", {
-  callback = function(ctx)
-    local msg = "Stopped macro recording ["
-      .. vim.fn.reg_recording()
-      .. "]\n\n"
-      .. "Buffer ["
-      .. ctx.buf
-      .. "]\n"
-      .. "File ["
-      .. ctx.file
-      .. "]"
-    vim.notify(msg)
   end,
 })
 
@@ -147,8 +108,8 @@ vim.keymap.set("n", "<leader>X", function()
 end, { desc = "Execute current file" })
 
 require("config")
-require("lsp")
-require("_custom")
+require("config.lsp")
+require("config.autocommands")
 
 -- Remove unnecessary keymaps
 local keymaps = { "gI" }

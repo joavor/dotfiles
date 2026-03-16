@@ -1,37 +1,27 @@
-local ensure_installed = {
-  "zls",
-  "rust-analyzer",
-  "cssmodules-language-server",
-  -- "json-lsp",
-  "html-lsp",
-  "css-lsp",
-  "tailwindcss-language-server",
-  "emmet-ls",
-  -- "yamlls",
-  "stylua",
-  "biome",
-  "marksman",
-  "typescript-language-server",
-  "lua-language-server",
-  "csharp-language-server",
-}
-
---- @type LazySpec
 return {
-  "williamboman/mason.nvim",
-  dependencies = {
-    "WhoIsSethDaniel/mason-tool-installer.nvim",
-    -- { "j-hui/fidget.nvim", opts = {} },
-  },
-  config = function()
-    require("mason").setup({
+  {
+    "williamboman/mason.nvim",
+    opts = {
       registries = {
         "github:mason-org/mason-registry",
-        "github:Crashdummyy/mason-registry",
+        "github:crashdummyy/mason-registry",
       },
-    })
-    require("mason-tool-installer").setup({
-      ensure_installed = ensure_installed,
-    })
-  end,
+      ensure_installed = {
+        "lua-language-server",
+        "xmlformatter",
+        "stylua",
+        "html-lsp",
+        "css-lsp",
+        "eslint-lsp",
+        "typescript-language-server",
+        "csharpier",
+        "prettier",
+        "json-lsp",
+
+        -- for some reason those have to be installed explicitely with MasonInstall
+        "roslyn",
+        "netcoredbg",
+      },
+    },
+  },
 }
